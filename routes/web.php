@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AttendeeController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,6 @@ Route::post('events/{event}/attendees', [AttendeeController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('events.attendees.store');
 
-Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
 require __DIR__.'/settings.php';

@@ -17,7 +17,24 @@ import type {
 
 defineProps<{ options: FilterOptions }>();
 
-const filters = ref<Filters>(emptyFilters());
+// Hydrate filters from the URL query string so deep-links (e.g. from the
+// dashboard's "Top locations": /events-visual-1?city=Berlin&country=Germany)
+// land pre-filtered.
+function filtersFromUrl(): Filters {
+    const base = emptyFilters();
+    const params = new URLSearchParams(window.location.search);
+    (Object.keys(base) as (keyof Filters)[]).forEach((key) => {
+        const value = params.get(key);
+
+        if (value !== null) {
+            base[key] = value;
+        }
+    });
+
+    return base;
+}
+
+const filters = ref<Filters>(filtersFromUrl());
 const timeMode = ref<TimeMode>('event');
 
 const rows = ref<EventCardData[]>([]);

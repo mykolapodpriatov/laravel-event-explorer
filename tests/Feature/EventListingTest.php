@@ -136,3 +136,17 @@ it('renders the two visualization pages and the dashboard without authentication
         ->assertInertia(fn ($page) => $page->component('Events/VisualTwo')->has('options'));
     $this->get(route('dashboard'))->assertOk();
 });
+
+it('shows event stats on the dashboard', function () {
+    Event::factory()->create(['type' => 'concert', 'status' => 'published', 'city' => 'Berlin', 'country' => 'Germany']);
+    Event::factory()->create(['type' => 'concert', 'status' => 'cancelled', 'city' => 'Berlin', 'country' => 'Germany']);
+
+    $this->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn ($page) => $page
+            ->component('Dashboard')
+            ->where('stats.total', 2)
+            ->where('stats.by_category.concert', 2)
+            ->has('stats.top_cities')
+        );
+});
