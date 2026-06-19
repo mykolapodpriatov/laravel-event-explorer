@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="concert placeholder 1">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(0 0.5 0.5)">
+      <stop offset="0" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2">
+    <circle cx="650" cy="120" r="10"/>
+    <circle cx="150" cy="380" r="120"/>
+  </g>
+  <g transform="translate(360 180) scale(3.4)" fill="none" stroke="#ffffff" stroke-opacity="0.92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l12-2v13"/>
+  </g>
+  <text x="400" y="360" font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="44" font-weight="700" fill="#ffffff" text-anchor="middle" style="text-transform:capitalize">concert</text>
+  <text x="400" y="400" font-family="system-ui,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" fill="#ffffff" fill-opacity="0.75" text-anchor="middle">Event Visuals · 1</text>
+</svg>

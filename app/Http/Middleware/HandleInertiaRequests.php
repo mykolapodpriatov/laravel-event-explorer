@@ -41,7 +41,27 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            'flash' => [
+                'toast' => $this->toast($request),
+            ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /**
+     * Map session success/error flashes onto the {type,message} shape the
+     * client flashToast helper consumes.
+     *
+     * @return array{type:string,message:string}|null
+     */
+    private function toast(Request $request): ?array
+    {
+        foreach (['success', 'error', 'warning', 'info'] as $type) {
+            if ($request->session()->has($type)) {
+                return ['type' => $type, 'message' => (string) $request->session()->get($type)];
+            }
+        }
+
+        return null;
     }
 }
