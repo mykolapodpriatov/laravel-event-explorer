@@ -1,7 +1,6 @@
 # Event Visuals — Decisions & Notes
 
 A short tour of the choices made building out **Event Visuals 1 & 2** and the attendee/email features.
-Full plan (multi-AI reviewed) in [`docs/plans/event-visuals-dev-plan.md`](plans/event-visuals-dev-plan.md).
 
 ## The two layouts (intentionally different)
 
